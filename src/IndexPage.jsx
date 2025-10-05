@@ -1,6 +1,7 @@
 // React functional component for the main index page
 // Purpose: Showcase all custom components with example usage
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import CopilotDashboard from './CopilotDashboard';
@@ -9,6 +10,7 @@ import { Subtitle } from './components/Subtitle';
 import { TabBar } from './components/TabBar';
 import { SearchInput } from './components/SearchInput';
 import { ReportCard } from './components/ReportCard';
+import { ChatSidecar } from './components/ChatSidecar';
 
 const reports = [
   {
@@ -45,6 +47,7 @@ const reports = [
 export default function IndexPage() {
   const [search, setSearch] = useState('');
   const [activeSection, setActiveSection] = useState('Copilot dashboard');
+  const navigate = useNavigate();
   const filteredReports = reports.filter(r => r.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
@@ -52,7 +55,7 @@ export default function IndexPage() {
       <Navbar userName="User" />
       <div className="flex flex-1 min-h-0">
         <Sidebar activeSection={activeSection} onSectionChange={setActiveSection} />
-        <main className="flex-1 px-12 py-10 overflow-auto">
+        <main className="flex-1 px-12 py-10 overflow-auto relative">
           {activeSection === 'Copilot dashboard' ? (
             <CopilotDashboard />
           ) : (
@@ -74,6 +77,21 @@ export default function IndexPage() {
           )}
         </main>
       </div>
+      
+      {/* AI Assistant Sidecar */}
+      <ChatSidecar />
+      
+      {/* Full-screen Chat Button in Navbar area */}
+      <button
+        onClick={() => navigate('/chat')}
+        className="fixed top-4 right-4 bg-white text-blue-600 border border-blue-600 rounded-lg px-4 py-2 shadow-sm hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all z-40 flex items-center gap-2"
+        title="Open full-screen chat"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+        <span className="text-sm font-medium">AI Assistant</span>
+      </button>
     </div>
   );
 }
